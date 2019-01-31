@@ -144,7 +144,8 @@
   可以执行 kubectl get nodes  在node节点上查看k8s 集群节点状态.如果发现报错,如 x509: certificate has expired or is not yet valid,说明kubectl的config配置不正确,可从master节点上复制过来  
   `scp $HOME/.kube/config node1:/$HOME/.kube/config`  
   
-#四.kube-proxy 启动 ipvs  
+# 四.kube-proxy 启动 ipvs  
+
 从kubernetes1.8版本开始，新增了kube-proxy对ipvs的支持，并且在新版的kubernetes1.11版本中被纳入了GA。  
 iptables模式问题不好定位，规则多了性能会显著下降，甚至会出现规则丢失的情况；相比而言，ipvs就稳定的多。  
 默认安装使用的是iptables，我们需要进行修改配置开启ipvs。
@@ -166,22 +167,23 @@ iptables模式问题不好定位，规则多了性能会显著下降，甚至会
   `kubectl delete pod -n kube-system kube-proxy-xxxxx`  
 - 查看kube-proxy的pod日志,验证是否成功  
   `kubectl logs -n kube-system kube-proxy-xxxxx`  
-  * 查看日志第一行是否输出Using `ipvs` Proxier    
-    1 server_others.go:189] Using `ipvs` Proxier.  
+  * 查看日志第一行是否输出Using `ipvs` Proxier     
 - 安装ipvsadm  
   使用ipvsadm查看ipvs相关规则，如果没有这个命令可以直接yum安装  
   `yum install -y ipvsadm`  
   * 使用 ipvsadm -ln 验证  
   `ipvsadm -ln`  
 
-################k8s 集群部署完毕 ################  
+################k8s 集群部署完毕################  
+#############################################  
+################写给自己####################  
 - 要多了解yaml配置文件   
 - 要多了解Doployment,RS,Service,ServiceAccount,Role,ClusterRole,ClusterRoleBing,ConfigMap,Ingress,DaemonSet等kind的配置  
 - 要多了解kube-proxy的使用  
 - 要多了解nfs,pv,pvc挂载的使用  
 - 要多了解ServiceAccount,ClusterRole,ClusterRoleBinding的使用  
-- 要避免使用nodePort  
 - 要多了解k8s GC 的原理以及配置  
+- 要避免使用nodePort  
 - 搭建 kubernetes-dashboard 从工作台查看集群状态  
 - 搭建node-exporter+prometheus+grafana exporter收集集群数据,prometheus保存数据,grafana提供图表展示   
 - 要学会书写 Prometheus Job 的配置   

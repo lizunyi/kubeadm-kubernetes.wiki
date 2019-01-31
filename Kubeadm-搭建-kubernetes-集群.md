@@ -182,7 +182,9 @@ iptables模式问题不好定位，规则多了性能会显著下降，甚至会
 - 要多了解kube-proxy的使用  
 - 要多了解nfs,pv,pvc挂载的使用  
 - 要多了解ServiceAccount,ClusterRole,ClusterRoleBinding的使用  
-- 要多了解k8s GC 的原理以及配置  
+- 要多了解k8s GC 的原理以及配置 
+  * k8s GC: 当磁盘到达一定80%的时候,会导致清除容器,以及镜像等
+
 - 要避免使用nodePort  
 - 搭建 kubernetes-dashboard 从工作台查看集群状态  
 - 搭建node-exporter+prometheus+grafana exporter收集集群数据,prometheus保存数据,grafana提供图表展示   

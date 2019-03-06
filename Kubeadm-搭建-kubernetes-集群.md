@@ -12,11 +12,11 @@
 
 - 系统配置(在所有节点上执行)  
   - 配置/etc/hosts  
-       `[root@data1 ~]# cat <\<EOF \>> /etc/hosts  
-        191.168.1.50 master  
-        191.168.1.51 node1  
-        191.168.1.52 node2  
-        EOF`  
+       `[root@data1 ~]# cat <\<EOF \>> /etc/hosts`  
+       `191.168.1.50 master`  
+       `191.168.1.51 node1`  
+       `191.168.1.52 node2`  
+       `EOF`  
 
   - 关闭防火墙   
         `[root@data1 ~]# systemctl stop firewalld && systemctl disable firewalld && systemctl statusfirewalld`  

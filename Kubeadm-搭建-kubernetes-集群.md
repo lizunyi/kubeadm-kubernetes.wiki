@@ -12,36 +12,36 @@
 
 - 系统配置(在所有节点上执行)  
   - 配置/etc/hosts  
-        cat <\<EOF \>> /etc/hosts  
+       `[root@data1 ~]# cat <\<EOF \>> /etc/hosts  
         191.168.1.50 master  
         191.168.1.51 node1  
         191.168.1.52 node2  
-        EOF  
+        EOF`  
 
   - 关闭防火墙   
         `[root@data1 ~]# systemctl stop firewalld && systemctl disable firewalld && systemctl statusfirewalld`  
   - 关闭SELinux  
-        `[root@data1 ~]# sed -i 's#SELINUX=enforcing#SELINUX=disabled#g' /etc/selinux/config   
-         [root@data1 ~]# setenforce 0`  
+        `[root@data1 ~]# sed -i 's#SELINUX=enforcing#SELINUX=disabled#g' /etc/selinux/config`   
+        `[root@data1 ~]# setenforce 0`  
   - 关闭swap  
-        `[root@data1 ~]# swapoff -a  
-        [root@data1 ~]# sed -i 's/.*swap.*/#&/' /etc/fstab`  
+        `[root@data1 ~]# swapoff -a`  
+        `[root@data1 ~]# sed -i 's/.*swap.*/#&/' /etc/fstab`  
   - 配置转发参数  
-        `[root@data1 ~]# cat <\<EOF >  /etc/sysctl.d/k8s.conf  
-        net.bridge.bridge-nf-call-ip6tables = 1    
-        net.bridge.bridge-nf-call-iptables = 1  
-        EOF`  
+        `[root@data1 ~]# cat <\<EOF >  /etc/sysctl.d/k8s.conf`  
+        `net.bridge.bridge-nf-call-ip6tables = 1`    
+        `net.bridge.bridge-nf-call-iptables = 1`  
+        `EOF`  
   - 设置国内kubernetes阿里云源   
-        cat <\<EOF > /etc/yum.repos.d/kubernetes.repo   
-        [kubernetes]  
-        name=Kubernetes  
-        baseurl=https://mirrors.aliyun.com/kubernetes/yum/repos/kubernetes-el7-x86_64/  
-        enabled=1  
-        gpgcheck=1  
-        repo_gpgcheck=1  
-        gpgkey=https://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg   
-        https://mirrors.aliyun.com/kubernetes/yum/doc/rpm-package-key.gpg  
-        EOF  
+        `[root@data1 ~]# cat <\<EOF > /etc/yum.repos.d/kubernetes.repo`   
+        `[kubernetes]`  
+        `name=Kubernetes`  
+        `baseurl=https://mirrors.aliyun.com/kubernetes/yum/repos/kubernetes-el7-x86_64/`  
+        `enabled=1`  
+        `gpgcheck=1`  
+        `repo_gpgcheck=1`  
+        `gpgkey=https://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg`   
+        `https://mirrors.aliyun.com/kubernetes/yum/doc/rpm-package-key.gpg`  
+        `EOF`  
   - 安装docker  
        * 设置官方docker源  
        wget https://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo -P /etc/yum.repos.d/  

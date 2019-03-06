@@ -21,8 +21,8 @@
   - 关闭防火墙   
         `[root@data1 ~]# systemctl stop firewalld && systemctl disable firewalld && systemctl statusfirewalld`  
   - 关闭SELinux  
-        `[root@data1 ~]# sed -i 's#SELINUX=enforcing#SELINUX=disabled#g' /etc/selinux/config`  
-        `[root@data1 ~]# setenforce 0`  
+        `[root@data1 ~]# sed -i 's#SELINUX=enforcing#SELINUX=disabled#g' /etc/selinux/config   
+         [root@data1 ~]# setenforce 0`  
   - 关闭swap  
         `[root@data1 ~]# swapoff -a  
         [root@data1 ~]# sed -i 's/.*swap.*/#&/' /etc/fstab`  

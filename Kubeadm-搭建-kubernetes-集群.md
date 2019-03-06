@@ -19,18 +19,18 @@
         EOF  
 
   - 关闭防火墙   
-        `systemctl stop firewalld && systemctl disable firewalld && systemctl statusfirewalld`  
+        `[root@data1 ~]# systemctl stop firewalld && systemctl disable firewalld && systemctl statusfirewalld`  
   - 关闭SELinux  
-        `sed -i 's#SELINUX=enforcing#SELINUX=disabled#g' /etc/selinux/config`  
-        `setenforce 0`  
+        `[root@data1 ~]# sed -i 's#SELINUX=enforcing#SELINUX=disabled#g' /etc/selinux/config`  
+        `[root@data1 ~]# setenforce 0`  
   - 关闭swap  
-        `swapoff -a`  
-        `sed -i 's/.*swap.*/#&/' /etc/fstab`  
+        `[root@data1 ~]# swapoff -a  
+        [root@data1 ~]# sed -i 's/.*swap.*/#&/' /etc/fstab`  
   - 配置转发参数  
-        cat <\<EOF >  /etc/sysctl.d/k8s.conf  
+        `[root@data1 ~]# cat <\<EOF >  /etc/sysctl.d/k8s.conf  
         net.bridge.bridge-nf-call-ip6tables = 1    
         net.bridge.bridge-nf-call-iptables = 1  
-        EOF  
+        EOF`  
   - 设置国内kubernetes阿里云源   
         cat <\<EOF > /etc/yum.repos.d/kubernetes.repo   
         [kubernetes]  

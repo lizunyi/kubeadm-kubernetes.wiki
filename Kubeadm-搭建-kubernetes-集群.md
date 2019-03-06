@@ -158,7 +158,7 @@ iptables模式问题不好定位，规则多了性能会显著下降，甚至会
   找到如下部分:  
   kind: KubeProxyConfiguration  
   metricsBindAddress: 127.0.0.1:10249  
-  mode: "## ipvs"  
+  mode: "ipvs"  
   nodePortAddresses: null  
   oomScoreAdj: -999  
     

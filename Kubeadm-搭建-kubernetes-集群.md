@@ -12,7 +12,7 @@
 
 - 系统配置(在所有节点上执行)  
   - 配置/etc/hosts  
-       `[root@data1 ~]# cat <\<EOF \>> /etc/hosts`  
+       `[root@data1 ~]# cat <<EOF >> /etc/hosts`  
        `191.168.1.50 master`  
        `191.168.1.51 node1`  
        `191.168.1.52 node2`  
@@ -27,12 +27,12 @@
         `[root@data1 ~]# swapoff -a`  
         `[root@data1 ~]# sed -i 's/.*swap.*/#&/' /etc/fstab`  
   - 配置转发参数  
-        `[root@data1 ~]# cat <\<EOF >  /etc/sysctl.d/k8s.conf`  
+        `[root@data1 ~]# cat <<EOF >  /etc/sysctl.d/k8s.conf`  
         `net.bridge.bridge-nf-call-ip6tables = 1`    
         `net.bridge.bridge-nf-call-iptables = 1`  
         `EOF`  
   - 设置国内kubernetes阿里云源   
-        `[root@data1 ~]# cat <\<EOF > /etc/yum.repos.d/kubernetes.repo`   
+        `[root@data1 ~]# cat <<EOF > /etc/yum.repos.d/kubernetes.repo`   
         `[kubernetes]`  
         `name=Kubernetes`  
         `baseurl=https://mirrors.aliyun.com/kubernetes/yum/repos/kubernetes-el7-x86_64/`  
@@ -55,6 +55,7 @@
          追加  
           "registry-mirrors": ["https://hdi5v8p1.mirror.aliyuncs.com"] 
        * 启动docker  
+       `[root@data1 ~]# yum install docker-ce-18.06.1.ce -y`  
        `[root@data1 ~]# systemctl daemon-reload`  
        `[root@data1 ~]# systemctl enable docker && systemctl start docker && systemctl status docker`  
   - 加载IPVS内核  

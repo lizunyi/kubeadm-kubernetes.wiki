@@ -19,7 +19,7 @@
        `EOF`  
 
   - 关闭防火墙   
-        `[root@data1 ~]# systemctl stop firewalld && systemctl disable firewalld && systemctl statusfirewalld`  
+        `[root@data1 ~]# systemctl stop firewalld && systemctl disable firewalld && systemctl status firewalld`  
   - 关闭SELinux  
         `[root@data1 ~]# sed -i 's#SELINUX=enforcing#SELINUX=disabled#g' /etc/selinux/config`   
         `[root@data1 ~]# setenforce 0`  
@@ -62,7 +62,7 @@
        `[root@data1 ~]# modprobe ip_vs_wrr`  
        `[root@data1 ~]# modprobe ip_vs_sh`  
        * 并添加到开机启动文件/etc/rc.local里面  
-       `[root@data1 ~]# cat <\<EOF \>> /etc/rc.local`  
+       `[root@data1 ~]# cat <<EOF >> /etc/rc.local`  
        `modprobe ip_vs_rr`  
        `modprobe ip_vs_wrr`  
        `modprobe ip_vs_sh`  

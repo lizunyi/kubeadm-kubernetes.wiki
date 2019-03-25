@@ -77,10 +77,10 @@
   
   `[root@data1 ~]# kube_version=:v1.13.2`  
   `[root@data1 ~]# kube_images=(kube-proxy kube-scheduler kube-controller-manager kube-apiserver)`  
-  `[root@data1 ~]# addon_images=(etcd:3.2.24 coredns:1.2.6 pause-amd64:3.1)`  
+  `[root@data1 ~]# addon_images=(etcd:3.2.24 coredns:1.2.6 pause:3.1)`  
     
   `[root@data1 ~]# for imageName in ${kube_images[@]} ; do`  
-  `docker pull registry.cn-hangzhou.aliyuncs.com/google_containers/$imageName-amd64$kube_version`  
+  `docker pull registry.cn-hangzhou.aliyuncs.com/google_containers/$imageName$kube_version`  
   `done`  
         
   `[root@data1 ~]# for imageName in ${addon_images[@]} ; do`  
@@ -125,12 +125,12 @@
   (因为国内没办法访问Google的镜像源，变通的方法是从其他镜像源下载后)  
   
   `[root@data1 ~]# kube_version=:v1.13.2`  
-  `[root@data1 ~]# coredns_version=1.2.6` 
-  `[root@data1 ~]# pause_version=3.1`   
+  `[root@data1 ~]# coredns_version=:1.2.6`  
+  `[root@data1 ~]# pause_version=:3.1`   
   
   `[root@data1 ~]# docker pull registry.cn-hangzhou.aliyuncs.com/google_containers/kube-proxy$kube_version`  
-  `[root@data1 ~]# docker pull registry.cn-hangzhou.aliyuncs.com/google_containers/pause-amd64:$pause_version`  
-  `[root@data1 ~]# docker pull registry.cn-hangzhou.aliyuncs.com/google_containers/coredns:$coredns_version`  
+  `[root@data1 ~]# docker pull registry.cn-hangzhou.aliyuncs.com/google_containers/pause$pause_version`  
+  `[root@data1 ~]# docker pull registry.cn-hangzhou.aliyuncs.com/google_containers/coredns$coredns_version`  
   下载完镜像之后可以验证一下  
   `[root@data1 ~]# docker images`   
 - 添加节点  

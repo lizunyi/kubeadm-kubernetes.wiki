@@ -54,7 +54,6 @@
          追加  
           "registry-mirrors": ["https://hdi5v8p1.mirror.aliyuncs.com"] 
        * 启动docker  
-       `[root@data1 ~]# yum install docker-ce-18.06.1.ce -y`  
        `[root@data1 ~]# systemctl daemon-reload`  
        `[root@data1 ~]# systemctl enable docker && systemctl start docker && systemctl status docker`  
   - 加载IPVS内核  
@@ -70,7 +69,7 @@
        `EOF`  
   - 安装kubernetes相关组件  
      `[root@data1 ~]# yum install kubelet kubeadm kubectl -y`  
-     `[root@data1 ~]# systemctl enable kubelet && systemctl start kubelet  && systemctl status kubelet`   
+     `[root@data1 ~]# systemctl enable kubelet`   
 
 # 二.安装master节点  
 - 下载docker 镜像(注意k8s组件的镜像要与 kubeadm 版本一致)  

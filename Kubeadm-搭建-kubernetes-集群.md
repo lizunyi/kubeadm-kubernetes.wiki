@@ -52,7 +52,8 @@
          `[root@data1 ~]# sudo mkdir -p /etc/docker`  
          `编辑 [root@data1 ~]# vim /etc/docker/daemon.json`   
          追加  
-          "registry-mirrors": ["https://hdi5v8p1.mirror.aliyuncs.com"] 
+           "registry-mirrors": [ "https://registry.docker-cn.com","https://hdi5v8p1.mirror.aliyuncs.com"],
+           "live-restore":true
        * 启动docker  
        `[root@data1 ~]# systemctl daemon-reload`  
        `[root@data1 ~]# systemctl enable docker && systemctl start docker && systemctl status docker`  
